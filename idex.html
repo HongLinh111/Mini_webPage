@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MovieFlix</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Login/Register Screen -->
+  <div id="authScreen" class="auth-screen">
+    <div class="auth-box">
+      <h2>Welcome to MovieFlix🍿</h2><br>
+      <!-- Login Form -->
+      <form id="loginForm">
+        <input type="text" id="username" placeholder="Username" required />
+        <input type="password" id="password" placeholder="Password" required /><br>
+        <p> 
+            <span id="forgotPasswordLink" style="color:white    ; cursor:pointer;"> Forgot Password? </span>
+        </p><br>
+        <button type="submit">Login</button>
+        <button type="button" id="registerBtn">Register</button>
+        
+      </form>
+
+      <!-- Register Form -->
+      <form id="registerForm" style="display:none;">
+        <input type="text" id="newUsername" placeholder="Choose a username" required />
+        <input type="password" id="newPassword" placeholder="Choose a password" required />
+        <button type="submit">Register</button>
+        <button type="button" id="backToLogin">Back to Login</button>
+      </form>
+      <!-- Forgot Password Form -->
+    <form id="forgotPasswordForm" style="display:none;">
+  <h3>Reset Your Password</h3>
+  <input type="text" id="resetUsername" placeholder="Enter your username" required />
+  <input type="password" id="resetPassword" placeholder="Enter new password" required />
+  <button type="submit">Reset Password</button>
+  <button type="button" id="backToLoginFromReset">Back to Login</button>
+</form>
+
+    </div>
+  </div>
+
+  <!-- Website Content (hidden until login) -->
+  <div id="siteContent" style="display:none;">
+    <!-- Navbar -->
+    <header class="navbar">
+      <h1 class="logo">MovieFlix🍿</h1>
+      <input type="text" id="search" placeholder="Search movies...📽️" />
+    </header>
+
+    <section class="hero">
+      <h2>Unlimited Movies, TV Shows & More</h2>
+    </section>
+
+    <!-- Genre Filters -->
+    <div class="filters">
+      <button data-genre="All">All</button>
+      <button data-genre="Action">Action</button>
+      <button data-genre="Comedy">Comedy</button>
+      <button data-genre="Drama">Drama</button>
+      <button data-genre="Horror">Horror</button>
+      <button data-genre="Sci-Fi">Sci-Fi</button>
+    </div>
+
+    <!-- Movies Grid -->
+    <main class="movies-container" id="movies"></main>
+
+    <!-- Movie Details Modal -->
+    <div class="modal" id="movieModal">
+      <div class="modal-content">
+        <span class="close">&times;</span>
+        <h2 id="modalTitle"></h2>
+        <p id="modalDesc"></p>
+        <iframe id="modalTrailer" frameborder="0" allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- External JS -->
+<script src="js/movies.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/main.js"></script>
+
+</body>
+</html>
